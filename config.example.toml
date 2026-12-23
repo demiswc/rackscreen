@@ -1,0 +1,53 @@
+# Copy to /etc/rackscreen.toml, fill in, and keep it readable by root only (chmod 600).
+# After editing: systemctl restart rackscreen
+
+[screen]
+device = "/dev/serial/by-id/usb-FTDI_*"   # ls /dev/serial/by-id/ shows yours
+brightness = 100                          # 1 to 100
+screensaver_minutes = 1                   # code rain this long after the last press, 0 = off
+
+[ups]                                     # a NUT server
+host = "192.0.2.10"
+port = 3493
+name = "ups"                              # the UPS name in NUT's ups.conf
+shutdown_minutes = 10                     # display only, for the countdown on battery
+
+[host1]                                   # first Proxmox VE host
+label = "PVE1"                            # up to 5 letters
+host = "192.0.2.10"
+port = 8006
+node = "pve1"                             # node name as shown in Proxmox
+token_id = "monitor@pve!rackscreen"
+secret = "CHANGE-ME"
+fingerprint = "CHANGE-ME"                 # python3 rackscreen.py --fingerprint HOST PORT
+temp = 9177                               # port of helper/ on that host, or "local", or "none"
+
+[host2]                                   # second Proxmox VE host
+label = "PVE2"
+host = "192.0.2.11"
+port = 8006
+node = "pve2"
+token_id = "monitor@pve!rackscreen"
+secret = "CHANGE-ME"
+fingerprint = "CHANGE-ME"
+temp = "local"                            # "local" = the machine the screen is plugged into
+
+[pbs]                                     # Proxmox Backup Server
+host = "192.0.2.11"
+port = 8007
+token_id = "monitor@pbs!rackscreen"
+secret = "CHANGE-ME"
+fingerprint = "CHANGE-ME"
+max_age_hours = 30                        # alarm if the newest good backup is older
+
+[pi]                                      # any box to watch, here a Pi-hole on its DNS port
+host = "192.0.2.12"
+port = 53
+
+[pihole]                                  # optional: Pi-hole v6 page. Delete to leave out
+host = "192.0.2.12"
+port = 443
+password = "CHANGE-ME"                    # a Pi-hole app password
+
+[net]
+hosts = ["1.1.1.1", "9.9.9.9"]            # internet is "up" if any answers on port 443

@@ -1,0 +1,21 @@
+[Unit]
+Description=Rack status screen
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/python3 /usr/local/lib/rackscreen.py
+LoadCredential=config:/etc/rackscreen.toml
+DynamicUser=yes
+SupplementaryGroups=dialout
+Restart=always
+RestartSec=5
+WatchdogSec=90
+TimeoutStopSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

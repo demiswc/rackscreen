@@ -1,0 +1,5 @@
+# Real settings hold tokens and passwords: never commit them
+rackscreen.toml
+*.local.toml
+__pycache__/
+*.pyc
