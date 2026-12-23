@@ -646,6 +646,7 @@ def run(cfg):
             if not connected:
                 scr.open()
                 connected, complaint, shown, bg_shown, refresh = True, None, {}, None, 0
+                rain, last_used, page = None, now, 0
             if scr.restarted:
                 raise ScreenGone("screen restarted")
             if now >= refresh:                      # once a minute: repaint everything
